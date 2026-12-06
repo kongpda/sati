@@ -1,6 +1,6 @@
 # Implementation plan: server-first sati in Laravel Rust
 
-The build order for ADR 0011. The work happens in a new repository, `kongpda/sati-next`, created in R0. Work one phase at a time, top to bottom, and tick `- [x]` in the same commit as the work, as `AGENTS.md` asks for `PLAN.md`. A phase starts only when the previous phase's gate passes. Record gate results and choices made on ambiguous items in `docs/progress.md`.
+The build order for ADR 0011. The work happens in a new repository, `kongpda/sati-next`, created in R0. The copy in `kongpda/sati-next` is the one kept up to date; the copy in the old repo is frozen at acceptance. Work one phase at a time, top to bottom, and tick `- [x]` in the same commit as the work, as `AGENTS.md` asks for `PLAN.md`. A phase starts only when the previous phase's gate passes. Record gate results and choices made on ambiguous items in `docs/progress.md`.
 
 **Rules for every phase**
 
@@ -27,8 +27,8 @@ Sizes: S is up to 3 days of agent work, M up to 2 weeks, L up to 4 weeks.
 
 ## R0 — Decide and spike (S)
 
-- [ ] Owner accepts ADR 0011, or sends it back with changes
-- [ ] Owner decides the items marked **Owner** in `feature-review.md`: cut the people-facing terminal UI, fold `scan` into `init`, cycles, semantic recall
+- [x] Owner accepts ADR 0011, or sends it back with changes (accepted 2026-12-06)
+- [x] Owner decides the items marked **Owner** in `feature-review.md`: cut the people-facing terminal UI, fold `scan` into `init`, cycles, semantic recall
 - [ ] Create the new repository `kongpda/sati-next` (private): Cargo workspace with `crates/domain`, `crates/api`, `cli/`; `[workspace.lints]` with `unsafe_code = "forbid"`; `deny.toml`; `rust-toolchain.toml`; CI running the checks above
 - [ ] Copy `docs/rewrite/`, ADR 0011 and `docs/guide/agent-workflow*.md` into it; write its `AGENTS.md` (rules above, layout, commands, and that `../sati` is read only)
 - [ ] `laravel new server --rust` inside it; the app builds, serves and runs its tests in CI
@@ -184,7 +184,7 @@ P1 items from `feature-review.md` section 3 that R2–R5 did not already cover, 
 - [ ] P1: watchers; in-app notifications; daily email digest with an unsubscribe link
 - [ ] P2: milestone burn-up chart and "at risk" flag
 - [ ] P2: recurring tasks (a scheduled job creates them from a template)
-- [ ] P2: cycles, if the owner chose them in R0
+- [ ] P2: cycles
 - [ ] P2: GitHub app: link branches and PRs by task handle; PR opened → review (setting); PR merged → approve (setting); CI status on the task; PR review comments → task comments
 - [ ] P2: outgoing webhooks, signed, with retries and a delivery log; the public REST API documented
 - [ ] Each item: MCP or CLI access where it applies, a web test, and a row in the parity test
@@ -200,7 +200,7 @@ P1 items from `feature-review.md` section 3 that R2–R5 did not already cover, 
 - [ ] P2: knowledge review queue: stale cards, old decisions on moved files, unread notes; confirm, edit or archive
 - [ ] P2: backlinks from `[[id]]` links in Markdown
 - [ ] P2: glossary, with terms from the claimed task in the brief
-- [ ] P2: semantic recall with pgvector, if the owner chose it in R0: workspace setting for the provider, embedding jobs on the queue, merged ranking, off by default
+- [ ] P2: semantic recall with pgvector: workspace setting for the provider, embedding jobs on the queue, merged ranking, off by default
 - [ ] P2: lessons from `task_complete`, shown in later briefs for work on the same feature or paths
 - [ ] Gate test from Phase 8, repeated on the server: an agent answers 20 questions about a folder of files, saving cards; a fresh session answers them again with at least 70% fewer tokens by the agent tool's own usage report
 

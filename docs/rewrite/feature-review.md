@@ -6,7 +6,7 @@ Reviewed 2026-12-05 against the code in `packages/*` and `PLAN.md` Phases 0–11
 - **P2:** the release after.
 - **P3:** only when someone asks.
 
-Items marked **Owner** need the owner's decision before they are built.
+Items marked **Owner** were decided by the owner on 2026-12-06, each as proposed.
 
 ## 1. What sati does well (kept, ported as is)
 
@@ -51,9 +51,9 @@ Items marked **Owner** need the owner's decision before they are built.
 | Actor names like `claude-code@feature-a#1234` | Identify a session without accounts | An agent actor is a user, a tool and a worktree ("claude-code for Dara in feature-a"); each run of it is a session |
 | Claim `holder` (host and pid) | Release a claim whose local MCP process died | The server tracks MCP sessions; a closed session releases its claims after a grace period |
 | `roadmap_upsert` (old name of `milestone_upsert`); CLI `card` beside `context`; "plan", "roadmap" and "milestone" for one record | History | One name each: milestone (shown as "Plan" in the UI), card |
-| People-facing terminal UI: home screen and menu, `task list --board`, `activity --follow`, pickers and prompts for missing arguments, the pager (Phase 10) | sati had no server, so people needed a terminal UI | **Owner.** Proposed cut: people use the web app; the CLI is for agents, scripts and hooks. Interactive prompts stay only in `login` and `init` |
+| People-facing terminal UI: home screen and menu, `task list --board`, `activity --follow`, pickers and prompts for missing arguments, the pager (Phase 10) | sati had no server, so people needed a terminal UI | **Owner: cut.** People use the web app; the CLI is for agents, scripts and hooks. Interactive prompts stay only in `login` and `init` |
 | `sati projects` (projects on this machine) | No central list | The dashboard |
-| `sati scan` (propose features from top-level folders) | Bootstrapping features | **Owner.** Proposed to move into `init` as one optional step, not its own command |
+| `sati scan` (propose features from top-level folders) | Bootstrapping features | **Owner: folded** into `init` as one optional step, not its own command |
 | Doctor checks for filesystems, the database, the snapshot and hooks | Many local failure modes | `sati doctor` checks only the server, the token, the link file, the hooks and the MCP config |
 
 ## 3. New project-management features
@@ -71,7 +71,7 @@ The positioning in PLAN Phase 7 still holds: memory and planning for agents and 
 | Agent activity page | Each agent session: who started it, tool, branch, claimed task, locks, last heartbeat, tasks finished; release a stale claim | P1 |
 | Milestone progress | Done and open counts per milestone over time, with a burn-up chart; at risk when open work does not fit before the target date | P2 |
 | Recurring tasks | "Every Monday" or "first of the month" creates a task from a template; scheduled job | P2 |
-| Cycles | Optional time boxes of one or two weeks; open tasks move to the next cycle when one ends | P2, **Owner** |
+| Cycles | Optional time boxes of one or two weeks; open tasks move to the next cycle when one ends | P2 (**Owner**: yes) |
 | GitHub link | A branch or PR named with a task handle links to the task; an opened PR can move it to review; a merged PR can approve it if the project allows; CI status on the task; review comments become comments on the task for the owning agent | P2 |
 | Outgoing webhooks and a public REST API | Events `task.*`, `decision.created`, `milestone.*`, signed with HMAC; an OpenAPI document | P2 |
 | Attachments | Files on tasks and notes, stored in S3-compatible storage, with a size limit per workspace | P3 |
@@ -92,6 +92,6 @@ Each project has a brain: its features, decisions, notes, cards, milestones and 
 | Knowledge review queue | Cards whose files changed, decisions older than N months on files that moved, notes nobody has read in 90 days; a person or agent confirms, edits or archives them | P2 |
 | Backlinks | `[[tsk_…]]`, `[[dec_…]]`, `[[feat_…]]` links in Markdown are indexed; every record shows what links to it | P2 |
 | Glossary | Terms with definitions per project; the brief includes the terms that appear in the claimed task | P2 |
-| Semantic recall | Embeddings in pgvector beside full-text search, with ranks merged. The provider is set by the workspace (OpenAI, Voyage or a local Ollama); off by default, and recall works without it. This breaks "no model inside sati" only for embeddings, never for writing text. | P2, **Owner** |
+| Semantic recall | Embeddings in pgvector beside full-text search, with ranks merged. The provider is set by the workspace (OpenAI, Voyage or a local Ollama); off by default, and recall works without it. This breaks "no model inside sati" only for embeddings, never for writing text. | P2 (**Owner**: yes) |
 | Lessons learned | `task_complete` takes an optional `lesson`; lessons on the same feature or files appear in later briefs for work on those paths | P2 |
 | Measured token savings | Agents report `sourceTokens` already; the server sums tokens served from cards against tokens the cards replaced, per project. The numbers come from the agents, not estimates. | P3 |

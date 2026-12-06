@@ -1,6 +1,6 @@
 # 0011. Server-first sati, rewritten in Laravel Rust
 
-- Status: proposed (2026-12-05). Waiting for the owner's approval. Nothing in `docs/rewrite/` gets built until this ADR is accepted.
+- Status: accepted (2026-12-06, by the owner, with every proposed answer in `docs/rewrite/README.md`)
 - Date: 2026-12-05
 
 ## Context

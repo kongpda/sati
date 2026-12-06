@@ -1,6 +1,6 @@
 # sati 2: server-first rewrite
 
-**Status: proposed, 2026-12-05.** Nothing here gets built until the owner accepts [ADR 0011](../decisions/0011-server-first-laravel-rust.md).
+**Status: accepted, 2026-12-06.** The owner accepted [ADR 0011](../decisions/0011-server-first-laravel-rust.md) with every proposed answer below. Work continues in `kongpda/sati-next`.
 
 sati moves from a tool that lives inside each repo to a server. The server holds every project's tasks, plans and memory (its brain). Agents use it over MCP, and people use it through a web app. Each repo keeps a link file, a short rules block and hooks that call one small binary.
 
@@ -16,13 +16,13 @@ sati moves from a tool that lives inside each repo to a server. The server holds
 | [architecture.md](architecture.md) | Components, repo layout, Postgres tables, concurrency, REST, MCP tools, the CLI and what it writes into a project, the guard cache, deployment, budgets, security, facts to check |
 | [implementation-plan.md](implementation-plan.md) | Phases R0 to R9 with checklists and gates |
 
-## Before work starts, the owner decides
+## Decided by the owner (2026-12-06)
 
-1. Accept ADR 0011, and the new repository `kongpda/sati-next`.
-2. Cut the people-facing terminal UI from Phase 10 (home screen, board view, follow, pickers)? Proposed: yes.
-3. Fold `sati scan` into `init`? Proposed: yes.
-4. Cycles (time boxes)? Proposed: P2, only if wanted.
-5. Semantic recall with embeddings from a provider the workspace picks? It would be off by default. Proposed: P2.
+1. ADR 0011 and the new repository `kongpda/sati-next`: accepted.
+2. The people-facing terminal UI from Phase 10 (home screen, board view, follow, pickers): cut.
+3. `sati scan`: folded into `init` as one optional step.
+4. Cycles (time boxes): P2.
+5. Semantic recall with embeddings from a provider the workspace picks, off by default: P2.
 
 ## What a project carries after the rewrite
 

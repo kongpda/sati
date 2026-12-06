@@ -1063,6 +1063,10 @@ Added 2026-11-12 at the owner's request: the whole-project review found the mode
 
 **Gate:** every box in `docs/review-2026-11-12.md` is ticked or closed with a reason in `docs/progress.md`; the board has six primary nav links plus Settings, passes axe on each in both themes, and no page scrolls sideways from 700 to 1920 px; `sati --help` lists no two commands that do the same job; no file in `packages/cli/src` except `ui/server.ts` is over 600 lines; `pnpm bench` passes every budget.
 
+### Phase 12 — Server-first rewrite in Laravel Rust (proposed 2026-12-05)
+
+Proposed at the owner's request, not yet accepted: sati becomes a server that holds every project's tasks and memory, written in Laravel Rust with a Rust CLI. It replaces the in-repo snapshot, the merge driver and the storage modes. Phase 6 is folded into it. The decision is [ADR 0011](docs/decisions/0011-server-first-laravel-rust.md); the feature review, architecture and phase checklists (R0–R9) are in [`docs/rewrite/`](docs/rewrite/README.md). The rewrite is built in a new repository, `kongpda/sati-next`; this repo is not changed by it until cutover. No work starts until the owner accepts the ADR.
+
 ## Testing, CI and release
 
 The riskiest code is concurrency and merging, so those get the heaviest testing: real processes, real git worktrees and randomised scenarios, not mocks.
